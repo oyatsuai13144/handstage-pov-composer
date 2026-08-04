@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 Handstage POV Composer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="toolbar">
+    <span class="logo">🖐️ Handstage POV Composer</span>
+    <div class="toolbar-actions">
+      <label class="btn btn-upload" for="bg-upload">📷 背景画像をアップロード</label>
+      <input type="file" id="bg-upload" accept="image/*" hidden>
+      <button id="btn-export" class="btn btn-export">💾 画像をエクスポート</button>
+    </div>
+  </header>
+
+  <div id="app-container">
+    <aside id="sidebar">
+      <section class="panel">
+        <h3>🤌 手のポーズ</h3>
+        <div class="pose-grid" id="pose-grid">
+          <button class="pose-btn active" data-pose="open">🖐️ 開く</button>
+          <button class="pose-btn" data-pose="point">☝️ 指さし</button>
+          <button class="pose-btn" data-pose="peace">✌️ ピース</button>
+          <button class="pose-btn" data-pose="fist">✊ グー</button>
+          <button class="pose-btn" data-pose="grab">🫴 つかむ</button>
+          <button class="pose-btn" data-pose="thumbsup">👍 サムズアップ</button>
+          <button class="pose-btn" data-pose="ok">👌 OK</button>
+          <button class="pose-btn" data-pose="rock">🤘 ロック</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>🦴 指の角度</h3>
+        <div id="finger-controls">
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>📦 持たせるアイテム</h3>
+        <div class="object-grid" id="object-grid">
+          <button class="obj-btn active" data-obj="none">❌ なし</button>
+          <button class="obj-btn" data-obj="smartphone">📱 スマホ</button>
+          <button class="obj-btn" data-obj="pen">🖊️ ペン</button>
+          <button class="obj-btn" data-obj="cup">☕ コーヒー</button>
+          <button class="obj-btn" data-obj="flower">🌸 花</button>
+          <button class="obj-btn" data-obj="card">💳 カード</button>
+          <button class="obj-btn" data-obj="sword">⚔️ 剣</button>
+          <button class="obj-btn" data-obj="money">💴 札束</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>🖐️ 手の設定</h3>
+        <div class="setting-row">
+          <label>左右:</label>
+          <select id="hand-side">
+            <option value="right" selected>右手</option>
+            <option value="left">左手</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>肌色:</label>
+          <input type="color" id="skin-color" value="#fdbcb4">
+        </div>
+      </section>
+
+      <section class="panel panel-help">
+        <h3>💡 操作方法</h3>
+        <ul>
+          <li>🖱️ <strong>ドラッグ</strong>: 手を回転</li>
+          <li>🖱️ <strong>右ドラッグ</strong>: 手を移動</li>
+          <li>🖱️ <strong>ホイール</strong>: ズーム</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main id="viewport">
+      <div id="canvas-container">
+        <canvas id="three-canvas"></canvas>
+      </div>
+      <div id="drop-overlay" class="hidden">
+        <div>📷 ここに画像をドロップ</div>
+      </div>
+      <div id="no-image-hint">
+        <div class="hint-icon">📷</div>
+        <div>背景画像をアップロードするか、ドラッグ＆ドロップしてください</div>
+        <div class="hint-sub">（透過PNGとしてエクスポートもできます）</div>
+      </div>
+    </main>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./node_modules/three/build/three.module.js",
+      "three/addons/": "./node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
