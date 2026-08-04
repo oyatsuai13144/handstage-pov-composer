@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e9" />
+    <title>Handstage — POV Composer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Handstage home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>handstage</span>
+          <b>POV COMPOSER</b>
+        </a>
+        <div class="project-switcher">
+          <span class="project-dot"></span>
+          <span>Untitled morning scene</span>
+          <button class="icon-button small" aria-label="プロジェクトを開く">⌄</button>
+        </div>
+        <div class="top-actions">
+          <span class="save-state"><span></span> All changes saved</span>
+          <button class="text-button" id="shortcutButton">ショートカット</button>
+          <button class="export-button" id="exportButton"><span>↥</span> 書き出す</button>
+        </div>
+      </header>
+
+      <aside class="rail" aria-label="Main navigation">
+        <button class="rail-button active" title="コンポーザー"><span class="rail-icon">✦</span><small>Compose</small></button>
+        <button class="rail-button" title="アセット"><span class="rail-icon">▧</span><small>Assets</small></button>
+        <button class="rail-button" title="ライブラリ"><span class="rail-icon">◫</span><small>Library</small></button>
+        <span class="rail-spacer"></span>
+        <button class="rail-button" title="使い方"><span class="rail-icon">?</span><small>Help</small></button>
+        <button class="avatar" title="プロフィール">NA</button>
+      </aside>
+
+      <main class="workspace">
+        <section class="controls-panel" aria-label="手の設定">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SHOT 01</p>
+              <h1>手を置く</h1>
+            </div>
+            <button class="more-button" aria-label="メニュー">•••</button>
+          </div>
+
+          <div class="notice-card">
+            <div class="notice-icon">↥</div>
+            <div><strong>背景を読み込む</strong><span>写真の上で、手をドラッグして配置</span></div>
+            <button id="uploadButton" class="mini-upload">画像を選択</button>
+            <input id="imageInput" type="file" accept="image/*" hidden />
+          </div>
+
+          <div class="section-block">
+            <div class="section-label"><span>HAND MODEL</span><button class="link-button" id="addHandButton">＋ 追加</button></div>
+            <div class="hand-tabs" role="tablist" aria-label="編集する手">
+              <button class="hand-tab active" data-hand="left"><span class="hand-dot left"></span>左手 <b>01</b></button>
+              <button class="hand-tab" data-hand="right"><span class="hand-dot right"></span>右手 <b>02</b></button>
+            </div>
+            <div class="model-row">
+              <div class="model-preview" id="modelPreview"><span class="palm"></span><i></i><i></i><i></i><i></i></div>
+              <div class="model-name"><strong id="handName">Left hand</strong><span>Anime rig · v2</span></div>
+              <button class="icon-button" aria-label="手モデルを変更">⌄</button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label"><span>POSE</span><button class="link-button">すべて表示</button></div>
+            <div class="pose-grid" id="poseGrid">
+              <button class="pose-card selected" data-pose="open"><span class="pose-icon open-pose"><i></i><i></i><i></i><i></i></span><b>Open</b></button>
+              <button class="pose-card" data-pose="grip"><span class="pose-icon grip-pose"><i></i><i></i><i></i></span><b>Grip</b></button>
+              <button class="pose-card" data-pose="peace"><span class="pose-icon peace-pose"><i></i><i></i><i></i></span><b>Peace</b></button>
+            </div>
+          </div>
+
+          <div class="section-block transform-block">
+            <div class="section-label"><span>TRANSFORM</span><button class="reset-button" id="resetTransform">リセット</button></div>
+            <label class="slider-row"><span>スケール</span><output id="scaleOutput">100%</output><input id="scaleRange" type="range" min="60" max="145" value="100" /></label>
+            <label class="slider-row"><span>回転</span><output id="rotateOutput">0°</output><input id="rotateRange" type="range" min="-35" max="35" value="0" /></label>
+            <label class="slider-row"><span>前後</span><output id="depthOutput">50</output><input id="depthRange" type="range" min="0" max="100" value="50" /></label>
+          </div>
+
+          <div class="section-block appearance-block">
+            <div class="section-label"><span>APPEARANCE</span><button class="link-button">詳細</button></div>
+            <div class="swatches" aria-label="肌のトーン">
+              <button class="swatch selected" data-tone="peach" style="--tone:#f2b398" aria-label="ピーチ"></button>
+              <button class="swatch" data-tone="light" style="--tone:#f5cbb6" aria-label="ライト"></button>
+              <button class="swatch" data-tone="warm" style="--tone:#c77f64" aria-label="ウォーム"></button>
+              <button class="swatch" data-tone="brown" style="--tone:#8d4d3e" aria-label="ブラウン"></button>
+              <button class="swatch" data-tone="violet" style="--tone:#b88c93" aria-label="ローズ"></button>
+              <button class="add-swatch" aria-label="カスタムカラーを追加">＋</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-area" aria-label="キャンバス">
+          <div class="stage-toolbar">
+            <div class="crumb"><span class="status-dot"></span><b>POV / MORNING DESK</b><span>1600 × 1000</span></div>
+            <div class="view-actions">
+              <button class="toolbar-button active" id="gridToggle" aria-pressed="true"># グリッド</button>
+              <button class="toolbar-button" id="fitButton">⌗ フィット</button>
+              <button class="toolbar-button" id="zoomButton">100%⌄</button>
+            </div>
+          </div>
+          <div class="canvas-well" id="canvasWell">
+            <div class="canvas-frame">
+              <canvas id="sceneCanvas" width="1600" height="1000" aria-label="POV image composition canvas"></canvas>
+              <div class="canvas-note"><span>←</span> ドラッグして手を動かす</div>
+              <div class="selection-badge" id="selectionBadge"><span></span> LEFT HAND</div>
+            </div>
+          </div>
+          <div class="context-bar">
+            <div class="active-layer"><span class="layer-color"></span><b id="activeLayerName">Left hand</b><span>·</span><span id="activePoseName">Open pose</span></div>
+            <div class="tip"><kbd>Space</kbd> + drag to pan <span></span> <kbd>⌘Z</kbd> to undo</div>
+          </div>
+        </section>
+
+        <aside class="layers-panel" aria-label="レイヤーと小物">
+          <div class="panel-heading compact">
+            <div><p class="eyebrow">SCENE</p><h2>レイヤー</h2></div>
+            <button class="icon-button" aria-label="レイヤー追加">＋</button>
+          </div>
+          <div class="layer-list">
+            <button class="layer-item"><span class="drag-handle">⠿</span><span class="thumbnail bg-thumb"></span><span class="layer-copy"><b>Background</b><small id="backgroundState">Starter scene</small></span><span class="eye">◉</span></button>
+            <button class="layer-item selected" data-layer="left"><span class="drag-handle">⠿</span><span class="thumbnail hand-thumb left-thumb"></span><span class="layer-copy"><b>Left hand</b><small>Anime rig · Open</small></span><span class="eye">◉</span></button>
+            <button class="layer-item" data-layer="right"><span class="drag-handle">⠿</span><span class="thumbnail hand-thumb right-thumb"></span><span class="layer-copy"><b>Right hand</b><small>Anime rig · Grip</small></span><span class="eye">◉</span></button>
+          </div>
+
+          <div class="divider"></div>
+          <div class="props-header"><div><p class="eyebrow">ATTACHMENT</p><h2>持ち物</h2></div><button class="link-button" id="detachButton">外す</button></div>
+          <p class="attach-to">右手にアタッチ中</p>
+          <div class="prop-current">
+            <div class="prop-art pen-art"><i></i></div>
+            <div><b id="propName">Orange pencil</b><small>手の動きに追従します</small></div>
+            <button class="icon-button" aria-label="持ち物メニュー">•••</button>
+          </div>
+          <div class="prop-picker" id="propPicker">
+            <button class="prop-choice active" data-prop="pencil"><span class="tiny-pencil"></span><small>Pencil</small></button>
+            <button class="prop-choice" data-prop="camera"><span class="tiny-camera"></span><small>Camera</small></button>
+            <button class="prop-choice" data-prop="cup"><span class="tiny-cup"></span><small>Cup</small></button>
+            <button class="prop-choice" data-prop="none"><span class="tiny-none">×</span><small>なし</small></button>
+          </div>
+          <button class="add-prop" id="addPropButton">＋ ライブラリから持ち物を追加</button>
+
+          <div class="render-card">
+            <span class="render-spark">✦</span>
+            <div><b>Anime render is on</b><small>セル影と線画を適用しています</small></div>
+            <button class="toggle-on" aria-label="アニメレンダリングをオン">●</button>
+          </div>
+        </aside>
+      </main>
+
+      <section class="bottom-strip" aria-label="ショット一覧">
+        <div class="strip-title"><span class="timeline-icon">≡</span><b>SHOTS</b><span>01 / 03</span></div>
+        <div class="shots">
+          <button class="shot-card selected"><span class="shot-thumb first"></span><span><b>01</b><small>Morning desk</small></span></button>
+          <button class="shot-card"><span class="shot-thumb second"></span><span><b>02</b><small>Bookstore</small></span></button>
+          <button class="shot-card add-shot">＋<small>新しいショット</small></button>
+        </div>
+        <button class="collapse-strip" aria-label="閉じる">⌄</button>
+      </section>
+    </div>
+
+    <dialog id="shortcutDialog">
+      <div class="dialog-heading"><div><p class="eyebrow">QUICK GUIDE</p><h2>ショートカット</h2></div><button class="icon-button" id="closeDialog">×</button></div>
+      <ul class="shortcuts"><li><kbd>V</kbd><span>手を選択</span></li><li><kbd>R</kbd><span>回転ツール</span></li><li><kbd>⌘ E</kbd><span>PNGを書き出す</span></li><li><kbd>⌘ Z</kbd><span>操作を取り消す</span></li></ul>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
